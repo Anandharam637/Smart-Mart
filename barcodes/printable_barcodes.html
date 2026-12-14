@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Supermarket - Printable Barcode & Shelf Tag Sheet</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --accent: #6366f1;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 30px 20px;
+    }
+    .header {
+      max-width: 1200px;
+      margin: 0 auto 30px;
+      text-align: center;
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+    .header h1 { font-size: 28px; margin-bottom: 8px; color: #1e293b; }
+    .header p { color: #64748b; font-size: 15px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .tag-card {
+      background: white;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tag-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .tag-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .btn {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      background: #4f46e5;
+      color: white;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #4338ca; }
+    .btn-outline {
+      background: white;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+    }
+    .btn-outline:hover { background: #f8fafc; }
+    @media print {
+      body { background: white; padding: 0; }
+      .header, .actions { display: none; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .tag-card { page-break-inside: avoid; border: 1px dashed #ccc; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🛒 Smart Supermarket Product Barcodes & Shelf Tags</h1>
+    <p>Point your webcam scanner or mobile camera at any barcode below, or enter the 13-digit EAN code in the Scanner interface.</p>
+  </div>
+
+  <div class="grid">
+    
+      <div class="tag-card">
+        <img src="tag_8901030010066.png" alt="Organic Almond Milk 1L">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030010066.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030010066').then(() => alert('Copied: 8901030010066'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030010073.png" alt="Greek Feta Cheese in Brine 200g">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030010073.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030010073').then(() => alert('Copied: 8901030010073'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030020058.png" alt="Gluten-Free Artisan Bagel 4pk">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030020058.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030020058').then(() => alert('Copied: 8901030020058'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030020065.png" alt="Brioche Burger Buns 4pk">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030020065.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030020065').then(() => alert('Copied: 8901030020065'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030030064.png" alt="Matcha Green Tea Latte 250ml">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030030064.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030030064').then(() => alert('Copied: 8901030030064'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030030071.png" alt="Sparkling Pomegranate Juice 750ml">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030030071.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030030071').then(() => alert('Copied: 8901030030071'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030040056.png" alt="Black Truffle Kettle Crisps 125g">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030040056.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030040056').then(() => alert('Copied: 8901030040056'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030040063.png" alt="Salted Caramel Fudge Bites 150g">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030040063.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030040063').then(() => alert('Copied: 8901030040063'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030050062.png" alt="Virgin Cold Pressed Coconut Oil 500ml">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030050062.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030050062').then(() => alert('Copied: 8901030050062'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030050079.png" alt="Organic Himalayan Pink Salt 500g">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030050079.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030050079').then(() => alert('Copied: 8901030050079'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030060054.png" alt="Moroccan Argan Oil Conditioner 350ml">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030060054.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030060054').then(() => alert('Copied: 8901030060054'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030060061.png" alt="Activated Charcoal Deep Face Wash 150ml">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030060061.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030060061').then(() => alert('Copied: 8901030060061'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030070053.png" alt="Eco-Friendly Bamboo Kitchen Towels 2pk">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030070053.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030070053').then(() => alert('Copied: 8901030070053'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030080045.png" alt="Acai Berry Superfood Bowl 300g">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030080045.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030080045').then(() => alert('Copied: 8901030080045'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030080052.png" alt="Wild Caught Alaskan Salmon Fillets 400g">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030080052.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030080052').then(() => alert('Copied: 8901030080052'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030010011.png" alt="Farm Fresh Whole Milk 1L">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030010011.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030010011').then(() => alert('Copied: 8901030010011'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030010059.png" alt="Organic Free Range Eggs 12pk">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030010059.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030010059').then(() => alert('Copied: 8901030010059'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030020010.png" alt="Artisan Sourdough Loaf 600g">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030020010.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030020010').then(() => alert('Copied: 8901030020010'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030030019.png" alt="Roasted Arabica Ground Coffee 250g">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030030019.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030030019').then(() => alert('Copied: 8901030030019'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030030057.png" alt="Original Cola Can 330ml 6pk">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030030057.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030030057').then(() => alert('Copied: 8901030030057'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030040018.png" alt="Sea Salt & Vinegar Potato Crisps 150g">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030040018.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030040018').then(() => alert('Copied: 8901030040018'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030040025.png" alt="Belgian Dark Chocolate 70% 100g">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030040025.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030040025').then(() => alert('Copied: 8901030040025'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030050017.png" alt="Extra Virgin Olive Oil 750ml">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030050017.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030050017').then(() => alert('Copied: 8901030050017'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030050024.png" alt="Royal Basmati Rice 5kg">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030050024.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030050024').then(() => alert('Copied: 8901030050024'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030060016.png" alt="Moisturizing Cream Soap Bar 4x100g">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030060016.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030060016').then(() => alert('Copied: 8901030060016'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030070015.png" alt="All-in-One Liquid Laundry Detergent 2L">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030070015.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030070015').then(() => alert('Copied: 8901030070015'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+      <div class="tag-card">
+        <img src="tag_8901030080021.png" alt="Vanilla Bean Luxury Ice Cream 500ml">
+        <div class="actions">
+          <a class="btn" href="barcode_8901030080021.png" target="_blank">View Barcode</a>
+          <button class="btn btn-outline" onclick="navigator.clipboard.writeText('8901030080021').then(() => alert('Copied: 8901030080021'))">📋 Copy Code</button>
+        </div>
+      </div>
+    
+  </div>
+</body>
+</html>

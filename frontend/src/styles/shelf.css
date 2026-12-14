@@ -1,0 +1,311 @@
+/* =========================================================
+   SHELF & ARRANGEMENT VISUALIZATION STYLES
+   ========================================================= */
+
+.shelf-visualizer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.shelf-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  position: relative;
+}
+
+.shelf-header-bar {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: white;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shelf-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.shelf-badge-code {
+  background: rgba(99, 102, 241, 0.3);
+  border: 1px solid rgba(165, 180, 252, 0.4);
+  color: #c7d2fe;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.shelf-meta-tags {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* Shelf Bay & Tier Structure */
+.shelf-rack-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  background: #f1f5f9;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+.shelf-row-tier {
+  display: flex;
+  align-items: stretch;
+  gap: 0.85rem;
+  background: white;
+  padding: 0.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.tier-label-box {
+  width: 75px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.tier-label-row {
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+.tier-label-tier {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+.tier-label-tier.eye-level {
+  color: #15803d;
+  background: #dcfce7;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.tier-label-tier.top {
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.tier-label-tier.bottom {
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.tier-slots-container {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+
+/* Shelf Slot Card */
+.shelf-slot-card {
+  background: white;
+  border: 2px dashed #cbd5e1;
+  border-radius: var(--radius-md);
+  min-height: 140px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: grab;
+  user-select: none;
+}
+
+.shelf-slot-card:active {
+  cursor: grabbing;
+}
+
+.shelf-slot-card.occupied {
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--primary-500);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.shelf-slot-card.occupied:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-500);
+}
+
+.shelf-slot-card.empty {
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.shelf-slot-card.drag-over {
+  background: #e0e7ff;
+  border-color: var(--primary-600);
+  transform: scale(1.03);
+}
+
+.slot-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.slot-code-text {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.slot-vis-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.slot-product-img {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  margin-bottom: 0.35rem;
+  background: #f8fafc;
+}
+
+.slot-product-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.3rem;
+}
+
+.slot-product-cat {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #6366f1;
+  margin-bottom: auto;
+}
+
+.slot-product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.72rem;
+}
+
+.slot-product-price {
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.slot-priority-score-badge {
+  font-weight: 800;
+  font-size: 0.68rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.priority-high { background: #dcfce7; color: #15803d; }
+.priority-med { background: #fef3c7; color: #b45309; }
+.priority-low { background: #f1f5f9; color: #475569; }
+
+/* Explanation Drawer / Slide Over */
+.explanation-panel {
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-lg);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  animation: fadeIn 0.25s ease;
+}
+
+.explanation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.formula-card {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  color: white;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.25rem;
+}
+
+.formula-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #c7d2fe;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.formula-math {
+  font-family: monospace;
+  font-size: 0.95rem;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid #38bdf8;
+}
+
+.weights-badge-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.weight-pill {
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e0e7ff;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+}
