@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { scannerService } from '../services/scannerService';
 import { useNotification } from '../context/NotificationContext';
 import { Html5Qrcode, Html5QrcodeSupportedFormats } from 'html5-qrcode';
-import { BarcodeSvg, QrCodeDisplay } from '../components/BarcodeRenderer';
 import { BillModal } from '../components/BillModal';
 import { formatRupees } from '../utils/currency';
 import {
@@ -24,7 +23,6 @@ import {
   Volume2,
   VolumeX,
   HelpCircle,
-  Copy,
   Check,
   QrCode,
   Receipt,
@@ -1106,156 +1104,6 @@ export const Scanner = () => {
         </div>
       </div>
 
-      {/* Interactive Scannable Barcodes & QR Testing Sheet */}
-      <div className="card" style={{ marginTop: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
-          <div>
-            <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Barcode size={20} color="#4f46e5" /> Scannable Product Barcodes & QR Codes
-            </h3>
-            <p style={{ fontSize: '0.8rem', color: '#64748b' }}>
-              Point your camera scanner, mobile phone, or hardware scanner gun directly at the barcodes below to test real-time recognition.
-            </p>
-          </div>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
-          {[
-            {
-              name: 'Red Bull Energy Drink 250ml',
-              brand: 'Red Bull',
-              category: 'Beverages',
-              price: '₹245.65',
-              code: '9002490100070',
-              qr: 'QR-BEV-REDBULL-250',
-              img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=100'
-            },
-            {
-              name: 'Nutella Hazelnut Spread 350g',
-              brand: 'Ferrero',
-              category: 'Staples & Groceries',
-              price: '₹364.65',
-              code: '8000500179864',
-              qr: 'QR-STP-NUTELLA-350',
-              img: 'https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?w=100'
-            },
-            {
-              name: 'Doritos Nacho Cheese 150g',
-              brand: 'Doritos',
-              category: 'Snacks',
-              price: '₹211.65',
-              code: '8710398601637',
-              qr: 'QR-SNK-DORITOS-150',
-              img: 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=100'
-            },
-            {
-              name: 'Oreo Sandwich Cookies 154g',
-              brand: 'Oreo',
-              category: 'Snacks',
-              price: '₹169.15',
-              code: '7622210449283',
-              qr: 'QR-SNK-OREO-154',
-              img: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=100'
-            },
-            {
-              name: 'Head & Shoulders Shampoo 400ml',
-              brand: 'P&G',
-              category: 'Personal Care',
-              price: '₹509.15',
-              code: '8001090076241',
-              qr: 'QR-PC-HEADSHOULDERS-400',
-              img: 'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=100'
-            },
-            {
-              name: 'Ferrero Rocher Chocolates 200g',
-              brand: 'Ferrero',
-              category: 'Confectionery',
-              price: '₹636.65',
-              code: '8000500003787',
-              qr: 'QR-SNK-FERRERO-200',
-              img: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=100'
-            },
-            {
-              name: 'Tropicana Orange Juice 1L',
-              brand: 'Tropicana',
-              category: 'Beverages',
-              price: '₹279.65',
-              code: '5410188002660',
-              qr: 'QR-BEV-TROPICANA-1L',
-              img: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?w=100'
-            },
-            {
-              name: 'Organic Fairtrade Coffee 250g',
-              brand: 'AromaCraft',
-              category: 'Beverages',
-              price: '₹721.65',
-              code: '890103',
-              qr: 'QR-BEV-COFFEE-250',
-              img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=100'
-            }
-          ].map((item) => (
-            <div
-              key={item.code}
-              style={{
-                background: '#ffffff',
-                border: '1px solid #e2e8f0',
-                borderRadius: '10px',
-                padding: '1rem',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                textAlign: 'center',
-                boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', width: '100%', marginBottom: '0.75rem', textAlign: 'left' }}>
-                <img
-                  src={item.img}
-                  alt={item.name}
-                  style={{ width: '38px', height: '38px', borderRadius: '6px', objectFit: 'cover' }}
-                />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {item.name}
-                  </div>
-                  <div style={{ fontSize: '0.7rem', color: '#64748b' }}>
-                    {item.brand} • <strong style={{ color: '#0f172a' }}>{item.price}</strong>
-                  </div>
-                </div>
-              </div>
-
-              {/* Scannable SVG Barcode */}
-              <div style={{ background: '#fff', padding: '4px', border: '1px solid #f1f5f9', borderRadius: '6px', width: '100%', display: 'flex', justifyContent: 'center', overflow: 'hidden' }}>
-                <BarcodeSvg value={item.code} height={55} showText={true} />
-              </div>
-
-              {/* Action buttons */}
-              <div style={{ display: 'flex', gap: '0.4rem', width: '100%', marginTop: '0.75rem' }}>
-                <button
-                  type="button"
-                  onClick={() => handleQuickTest(item.code)}
-                  className="btn btn-primary"
-                  style={{ flex: 1, fontSize: '0.72rem', padding: '0.35rem 0.5rem' }}
-                >
-                  <Search size={13} /> Simulate Scan
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigator.clipboard.writeText(item.code);
-                    showSuccess(`Copied ${item.code}`);
-                  }}
-                  className="btn btn-secondary"
-                  style={{ fontSize: '0.72rem', padding: '0.35rem 0.5rem' }}
-                  title="Copy Barcode"
-                >
-                  <Copy size={13} />
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
       {/* Generated Bill Modal */}
       <BillModal
         isOpen={!!generatedBill}

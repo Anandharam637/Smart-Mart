@@ -72,17 +72,26 @@ public class AuthService {
 
     @Transactional
     public UserDto register(RegisterRequest request, String ipAddress) {
-        if (userRepository.existsByUsername(request.getUsername())) {
-            throw new IllegalArgumentException("Username already in use: " + request.getUsername());
+        String username = request.getUsername().trim();
+        String email = request.getEmail().trim();
+        String fullName = request.getFullName().trim();
+
+        if (userRepository.existsByUsernameIgnoreCase(username)) {
+            throw new IllegalArgumentException("Username already in use: " + username);
         }
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email already registered: " + request.getEmail());
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new IllegalArgumentException("Email already registered: " + email);
         }
 
+        // Public self-registration only permits STAFF or MANAGER roles
         String roleName = request.getRoleName();
-        if (roleName != null && !roleName.startsWith("ROLE_")) {
-            roleName = "ROLE_" + roleName;
-        } else if (roleName == null) {
+        if (roleName != null && !roleName.isBlank()) {
+            String normalized = roleName.trim().toUpperCase();
+            if (!normalized.startsWith("ROLE_")) {
+                normalized = "ROLE_" + normalized;
+            }
+            roleName = "ROLE_MANAGER".equals(normalized) ? "ROLE_MANAGER" : "ROLE_STAFF";
+        } else {
             roleName = "ROLE_STAFF";
         }
 
@@ -91,10 +100,10 @@ public class AuthService {
                 .orElseGet(() -> roleRepository.save(new Role(targetRoleName)));
 
         User user = new User(
-                request.getUsername(),
-                request.getEmail(),
+                username,
+                email,
                 passwordEncoder.encode(request.getPassword()),
-                request.getFullName(),
+                fullName,
                 role
         );
 

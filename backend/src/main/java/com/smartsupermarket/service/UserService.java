@@ -50,6 +50,48 @@ public class UserService {
     }
 
     @Transactional
+    public UserDto createUser(RegisterRequest request, String currentUsername, String ipAddress) {
+        String username = request.getUsername().trim();
+        String email = request.getEmail().trim();
+        String fullName = request.getFullName().trim();
+
+        if (userRepository.existsByUsernameIgnoreCase(username)) {
+            throw new IllegalArgumentException("Username already in use: " + username);
+        }
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new IllegalArgumentException("Email already registered: " + email);
+        }
+
+        String roleName = request.getRoleName();
+        if (roleName != null && !roleName.isBlank()) {
+            roleName = roleName.trim().toUpperCase();
+            if (!roleName.startsWith("ROLE_")) {
+                roleName = "ROLE_" + roleName;
+            }
+        } else {
+            roleName = "ROLE_STAFF";
+        }
+
+        final String targetRoleName = roleName;
+        Role role = roleRepository.findByRoleName(targetRoleName)
+                .orElseGet(() -> roleRepository.save(new Role(targetRoleName)));
+
+        User user = new User(
+                username,
+                email,
+                passwordEncoder.encode(request.getPassword()),
+                fullName,
+                role
+        );
+        User saved = userRepository.save(user);
+
+        auditLogService.logAction(null, currentUsername, "USER_CREATED", "USER", saved.getId().toString(),
+                "Created user " + saved.getUsername() + " with role " + role.getRoleName(), ipAddress);
+
+        return toDto(saved);
+    }
+
+    @Transactional
     public UserDto updateUserRole(Long userId, String newRoleName, String currentUsername, String ipAddress) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + userId));

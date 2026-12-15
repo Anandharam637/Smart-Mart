@@ -1,11 +1,13 @@
 package com.smartsupermarket.controller;
 
 import com.smartsupermarket.dto.ApiResponse;
+import com.smartsupermarket.dto.RegisterRequest;
 import com.smartsupermarket.dto.UserDto;
 import com.smartsupermarket.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -36,6 +38,16 @@ public class UserController {
     @Operation(summary = "Get user by ID")
     public ResponseEntity<ApiResponse<UserDto>> getUserById(@PathVariable Long id) {
         return ResponseEntity.ok(ApiResponse.ok(userService.getUserById(id)));
+    }
+
+    @PostMapping
+    @Operation(summary = "Create a new supermarket user account (Admin only)")
+    public ResponseEntity<ApiResponse<UserDto>> createUser(
+            @Valid @RequestBody RegisterRequest registerRequest,
+            Authentication authentication,
+            HttpServletRequest request) {
+        UserDto created = userService.createUser(registerRequest, authentication.getName(), request.getRemoteAddr());
+        return ResponseEntity.ok(ApiResponse.ok("User created successfully", created));
     }
 
     @PutMapping("/{id}/role")
